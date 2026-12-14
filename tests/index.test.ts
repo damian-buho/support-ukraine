@@ -24,7 +24,7 @@ import {
   resetLocaleCache,
   preloadDefault
 } from '../src/i18n.js'
-import { injectShadowStyles } from '../src/banner.js'
+import { injectShadowStyles, REFRESH_GLYPH } from '../src/banner.js'
 import { localeLoaders, resolveLocale } from '../src/locales/index.js'
 import styles from '../src/styles.scss'
 
@@ -1789,7 +1789,7 @@ describe('showRefreshButton', () => {
       child => child.className === 'support-ukraine-block__refresh'
     )
     assert.ok(refresh, 'refresh button should exist')
-    assert.equal(refresh.textContent, '\u{27F3}')
+    assert.equal(refresh.textContent, REFRESH_GLYPH)
   })
 
   it('refresh button is placed before the more link', async () => {

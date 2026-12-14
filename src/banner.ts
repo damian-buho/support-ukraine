@@ -18,7 +18,9 @@ export const DEFAULT_CHARITIES: Charity[] = charitiesSchema.parse(rawCharities)
 
 const CSS_PREFIX = 'support-ukraine-block'
 const STORAGE_KEY = 'support-ukraine-seen'
-const REFRESH_GLYPH = '\u{27F3}'
+export const REFRESH_GLYPH = '\u{27F3}'
+const FLAG_GLYPH = '\u{1F1FA}\u{1F1E6}'
+const ELLIPSIS_GLYPH = '\u{2026}'
 const VISUALLY_HIDDEN_CLASS = `${CSS_PREFIX}__visually-hidden`
 const bannerState = { count: 0 } // Suffix for hint ids so repeated banners stay unique.
 
@@ -177,7 +179,7 @@ export function buildUtmUrl(baseUrl: string, options: SupportUkraineBlockOptions
 }
 
 export function formatBannerText(charity: Charity, messages: LocaleMessages): string {
-  return `\u{1F1FA}\u{1F1E6} ${messages.supportUkraine} ${charity.name}: ${charity.tagline}`
+  return `${FLAG_GLYPH} ${messages.supportUkraine} ${charity.name}: ${charity.tagline}`
 }
 
 /**
@@ -255,7 +257,7 @@ export function mountBanner(
 
   const flag = document.createElement('span')
   flag.className = `${CSS_PREFIX}__flag`
-  flag.textContent = `\u{1F1FA}\u{1F1E6} `
+  flag.textContent = `${FLAG_GLYPH} `
   flag.setAttribute('aria-hidden', 'true') // Flag duplicates "Ukraine" in link text.
 
   const prefix = document.createElement('span')
@@ -307,7 +309,7 @@ export function mountBanner(
 
   const moreEllipsis = document.createElement('span')
   moreEllipsis.className = `${CSS_PREFIX}__more-ellipsis`
-  moreEllipsis.textContent = '\u{2026}'
+  moreEllipsis.textContent = ELLIPSIS_GLYPH
 
   moreLink.append(moreText, moreEllipsis)
   banner.append(moreLink)

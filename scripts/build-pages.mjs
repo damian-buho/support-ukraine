@@ -77,6 +77,11 @@ const LOCALE_NAMES = {
 // RTL locales (must match src/locales/index.ts)
 const RTL_LOCALES = ['ar', 'he', 'ur']
 
+// Glyphs shared by the generated page.
+const FLAG_GLYPH = '\u{1F1FA}\u{1F1E6}'
+const ARROW_GLYPH = '\u{2192}'
+const MIDDLE_DOT_GLYPH = '\u{00B7}'
+
 // ── Page chrome ───────────────────────────────────────────────────────────
 // The banner locale strings carry the banner wording ("Support Ukraine with"
 // needs a charity after it), so the page keeps its own title and subtitle.
@@ -398,7 +403,7 @@ ${localeOptions}
       document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
       document.title = \`\${copy.title} — \${copy.subtitle}\`;
 
-      titleEl.textContent = \`\u{1F1FA}\u{1F1E6} \${copy.title}\`;
+      titleEl.textContent = \`${FLAG_GLYPH} \${copy.title}\`;
       subtitleEl.textContent = copy.subtitle;
 
       gridEl.innerHTML = '';
@@ -415,13 +420,13 @@ ${localeOptions}
             \${c.tags.map(tag => \`<span class="tag">\${tag}</span>\`).join('')}
           </div>
           <a class="card__link" href="\${href}" target="_blank" rel="noopener noreferrer">
-            \${t.donate} \u{2192}
+            \${t.donate} ${ARROW_GLYPH}
           </a>
         \`;
         gridEl.appendChild(card);
       }
 
-      footerEl.innerHTML = \`<a href="https://github.com/damian-buho/support-ukraine">support-ukraine</a> \u{00B7} MIT\`;
+      footerEl.innerHTML = \`<a href="https://github.com/damian-buho/support-ukraine">support-ukraine</a> ${MIDDLE_DOT_GLYPH} MIT\`;
 
       // Sync picker
       langEl.value = code;
