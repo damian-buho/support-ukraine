@@ -265,7 +265,7 @@
     "@stryker-mutator/core": "10.2.0",
     "@types/eslint": "9.6.1",
     "@types/node": "26.6.12",
-    "audit-ci": "8.0.1",
+    "audit-ci": "8.1.0",
     "axe-core": "4.14.1",
     "esbuild": "0.28.2",
     "eslint": "10.17.0",
